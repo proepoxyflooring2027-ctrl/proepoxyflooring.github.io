@@ -1,4 +1,4 @@
-name: Build APK final-fixed-2026-12-16
+name: Build APK final-fixed2-2026-12-16
 
 on:
   push:
@@ -22,11 +22,11 @@ jobs:
           java-version: "21"
       - name: Download project bundle (includes prebuilt www/ and all assets)
         run: |
-          # TODO(parent): replace https://muse.ai/files/1426614273877367/1350257337192340/jfxuyemiyjy8f831mqpicmuf/PRO-APK-Project-mobile-final-fixed-2026-12-16.zip
+          # TODO(parent): replace https://muse.ai/files/1426614273877367/1350257337192340/jfxuyemiyjy8f831mqpicmuf/PRO-APK-Project-mobile-final-fixed2-2026-12-16.zip
           # Muse-storage download URL of
           # PRO-APK-Project-mobile-final-final-2026-12-16.zip after uploading it.
           # Do not run this workflow until that placeholder is replaced.
-          curl -fSL --retry 3 -o /tmp/PRO-APK-Project-final-2026-12-16.zip "https://muse.ai/files/1426614273877367/1350257337192340/jfxuyemiyjy8f831mqpicmuf/PRO-APK-Project-mobile-final-fixed-2026-12-16.zip"
+          curl -fSL --retry 3 -o /tmp/PRO-APK-Project-final-2026-12-16.zip "https://muse.ai/files/1426614273877367/1350257337192340/jfxuyemiyjy8f831mqpicmuf/PRO-APK-Project-mobile-final-fixed2-2026-12-16.zip"
           ls -l /tmp/PRO-APK-Project-final-2026-12-16.zip
           unzip -q /tmp/PRO-APK-Project-final-2026-12-16.zip -d /tmp/bundle
           ls /tmp/bundle/pro-apk-package/pro-mobile/www/index.html
@@ -40,10 +40,10 @@ jobs:
         working-directory: /tmp/bundle/pro-apk-package/pro-mobile/android
         run: |
           chmod +x gradlew
-          for i in 1 2 3; do ./gradlew assembleDebug && break || { echo "attempt $i failed"; sleep 20; [ $i -eq 3 ] && exit 1; }; done
+          for i in 1 2 3 4 5; do ./gradlew assembleDebug --stacktrace && break || { echo "attempt $i failed"; sleep 30; [ $i -eq 5 ] && exit 1; }; done
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: PRO-Epoxy-ERP-final-fixed-2026-12-16
+          name: PRO-Epoxy-ERP-final-fixed2-2026-12-16
           path: /tmp/bundle/pro-apk-package/pro-mobile/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
