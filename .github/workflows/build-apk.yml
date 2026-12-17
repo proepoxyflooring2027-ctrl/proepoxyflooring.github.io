@@ -1,4 +1,4 @@
-name: Build APK final-fixed5-2026-12-16
+name: Build APK final-fixed7-2026-12-17
 
 on:
   push:
@@ -22,13 +22,13 @@ jobs:
           java-version: "21"
       - name: Download project bundle (includes prebuilt www/ and all assets)
         run: |
-          # TODO(parent): replace https://muse.ai/files/1426614273877367/1321975826779058/toz9i4k494ys5ould460et2z/PRO-APK-Project-mobile-final-fixed5-2026-12-16.zip
+          # TODO(parent): replace https://muse.ai/files/1426614273877367/2485563562185298/koe21tgiy0ybb61ndoxsx7q6/PRO-APK-Project-mobile-final-fixed7-2026-12-17.zip
           # Muse-storage download URL of
-          # PRO-APK-Project-mobile-final-final-2026-12-16.zip after uploading it.
+          # PRO-APK-Project-mobile-final-final-2026-12-17.zip after uploading it.
           # Do not run this workflow until that placeholder is replaced.
-          curl -fSL --retry 3 -o /tmp/PRO-APK-Project-final-2026-12-16.zip "https://muse.ai/files/1426614273877367/1321975826779058/toz9i4k494ys5ould460et2z/PRO-APK-Project-mobile-final-fixed5-2026-12-16.zip"
-          ls -l /tmp/PRO-APK-Project-final-2026-12-16.zip
-          unzip -q /tmp/PRO-APK-Project-final-2026-12-16.zip -d /tmp/bundle
+          curl -fSL --retry 3 -o /tmp/PRO-APK-Project-final-2026-12-17.zip "https://muse.ai/files/1426614273877367/2485563562185298/koe21tgiy0ybb61ndoxsx7q6/PRO-APK-Project-mobile-final-fixed7-2026-12-17.zip"
+          ls -l /tmp/PRO-APK-Project-final-2026-12-17.zip
+          unzip -q /tmp/PRO-APK-Project-final-2026-12-17.zip -d /tmp/bundle
           ls /tmp/bundle/pro-apk-package/pro-mobile/www/index.html
       - name: Install dependencies
         working-directory: /tmp/bundle/pro-apk-package/pro-mobile
@@ -44,6 +44,6 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: PRO-Epoxy-ERP-final-fixed5-2026-12-16
+          name: PRO-Epoxy-ERP-final-fixed7-2026-12-17
           path: /tmp/bundle/pro-apk-package/pro-mobile/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
