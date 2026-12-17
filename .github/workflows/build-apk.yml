@@ -1,4 +1,4 @@
-name: Build APK final-fixed8-2026-12-17
+name: Build APK final-fixed8b-2026-12-17
 
 on:
   push:
@@ -27,21 +27,21 @@ jobs:
           curl -fSL --retry 3 -o /tmp/PRO-APK-Project-final-2026-12-17.zip "https://muse.ai/files/1426614273877367/1148519424451708/0gxn1zcbkv0yduud1kpb8q48/PRO-APK-Project-mobile-final-fixed8-2026-12-17.zip"
           ls -l /tmp/PRO-APK-Project-final-2026-12-17.zip
           unzip -q /tmp/PRO-APK-Project-final-2026-12-17.zip -d /tmp/bundle
-          ls /tmp/bundle/pro-apk-package/pro-mobile/www/index.html
+          ls /tmp/bundle/pro-mobile/www/index.html
       - name: Install dependencies
-        working-directory: /tmp/bundle/pro-apk-package/pro-mobile
+        working-directory: /tmp/bundle/pro-mobile
         run: npm ci
       - name: Sync Capacitor to Android
-        working-directory: /tmp/bundle/pro-apk-package/pro-mobile
+        working-directory: /tmp/bundle/pro-mobile
         run: npx cap sync android
       - name: Build debug APK
-        working-directory: /tmp/bundle/pro-apk-package/pro-mobile/android
+        working-directory: /tmp/bundle/pro-mobile/android
         run: |
           chmod +x gradlew
           for i in 1 2 3 4 5; do ./gradlew assembleDebug --stacktrace && break || { echo "attempt $i failed"; sleep 30; [ $i -eq 5 ] && exit 1; }; done
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: PRO-Epoxy-ERP-final-fixed8-2026-12-17
-          path: /tmp/bundle/pro-apk-package/pro-mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          name: PRO-Epoxy-ERP-final-fixed8b-2026-12-17
+          path: /tmp/bundle/pro-mobile/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
