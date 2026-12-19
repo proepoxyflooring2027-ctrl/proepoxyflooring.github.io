@@ -1,4 +1,4 @@
-name: Build APK final-fixed10-2026-12-19
+name: Build APK final-fixed13-2026-12-19
 
 on:
   push:
@@ -23,12 +23,12 @@ jobs:
       - name: Download project bundle (includes prebuilt www/ and all assets)
         run: |
           # Muse-storage download URL of
-          # PRO-APK-Project-mobile-final-fixed10-2026-12-19.zip after uploading it.
-          # SHA-256: 8ecdb2fdedad154f41e25ce142293c01c73cd2cb4a3ceead6f0320d1713736e4
-          curl -fSL --retry 3 -o /tmp/PRO-APK-Project-final-fixed10-2026-12-19.zip "https://muse.ai/files/1426614273877367/1802770484148511/wopow6k0yzj14dt2xqetk43t/PRO-APK-Project-mobile-final-fixed10-2026-12-19.zip"
-          ls -l /tmp/PRO-APK-Project-final-fixed10-2026-12-19.zip
-          echo "8ecdb2fdedad154f41e25ce142293c01c73cd2cb4a3ceead6f0320d1713736e4  /tmp/PRO-APK-Project-final-fixed10-2026-12-19.zip" | sha256sum -c -
-          unzip -q /tmp/PRO-APK-Project-final-fixed10-2026-12-19.zip -d /tmp/bundle
+          # PRO-APK-Project-mobile-final-fixed13-2026-12-19.zip after uploading it.
+          # SHA-256: 80496f2c0ccb7638bd1b5e20055d3fa8c6ebcc4cc6a0a3643a33f53840db3b6c
+          curl -fSL --retry 3 -o /tmp/PRO-APK-Project-final-fixed13-2026-12-19.zip "https://muse.ai/files/1426614273877367/1851098049516056/mtnx9yjufvvs1sbtvw5rkkul/PRO-APK-Project-mobile-final-fixed13-2026-12-19.zip"
+          ls -l /tmp/PRO-APK-Project-final-fixed13-2026-12-19.zip
+          echo "80496f2c0ccb7638bd1b5e20055d3fa8c6ebcc4cc6a0a3643a33f53840db3b6c  /tmp/PRO-APK-Project-final-fixed13-2026-12-19.zip" | sha256sum -c -
+          unzip -q /tmp/PRO-APK-Project-final-fixed13-2026-12-19.zip -d /tmp/bundle
           ls /tmp/bundle/pro-mobile/www/index.html
           ls /tmp/bundle/pro-mobile/package.json
           ls /tmp/bundle/pro-mobile/android/gradlew
@@ -46,6 +46,6 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: PRO-Epoxy-ERP-final-fixed10-2026-12-19
+          name: PRO-Epoxy-ERP-final-fixed13-2026-12-19
           path: /tmp/bundle/pro-mobile/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
